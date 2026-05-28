@@ -1,0 +1,6237 @@
+{
+  "id": "17c7fbd2-7b0c-41d1-b9f6-9401957a4c7c",
+  "revision": 0,
+  "last_node_id": 244,
+  "last_link_id": 10020,
+  "nodes": [
+    {
+      "id": 54,
+      "type": "UpscaleModelLoader",
+      "pos": [
+        -40.15616583617589,
+        -14.323868387244891
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "UPSCALE_MODEL",
+          "type": "UPSCALE_MODEL",
+          "links": [
+            105
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "UpscaleModelLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "RealESRGAN_x8.pth"
+      ]
+    },
+    {
+      "id": 42,
+      "type": "ControlNetLoader",
+      "pos": [
+        272.52604434084066,
+        -62.29799095638186
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CONTROL_NET",
+          "type": "CONTROL_NET",
+          "links": [
+            72
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "ControlNetLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "diffusion_pytorch_model_V2.safetensors"
+      ]
+    },
+    {
+      "id": 71,
+      "type": "UpscaleModelLoader",
+      "pos": [
+        -22.25647533598894,
+        908.0505027163329
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "UPSCALE_MODEL",
+          "type": "UPSCALE_MODEL",
+          "links": [
+            216
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "UpscaleModelLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "RealESRGAN_x2plus.pth"
+      ]
+    },
+    {
+      "id": 64,
+      "type": "ImageScale",
+      "pos": [
+        -21.24653804078594,
+        1019.4492321338739
+      ],
+      "size": [
+        270,
+        130
+      ],
+      "flags": {},
+      "order": 59,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 184
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 145
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 146
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            217
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "ImageScale",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "bilinear",
+        512,
+        512,
+        "disabled"
+      ]
+    },
+    {
+      "id": 78,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -60.78111586821921,
+        433.9473546941246
+      ],
+      "size": [
+        330.1161466651456,
+        123.90424418228304
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            236
+          ]
+        }
+      ],
+      "title": "Base Negative Prompt",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "PrimitiveStringMultiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "low quality, lowres, bad hands, extra limbs, missing fingers, poorly drawn face, bad anatomy, blurred, jpeg artifacts, deformed, ugly, bad proportions, disfigured, watermark, text, logo, signature, unrealistic eyes, cross-eyed, lopsided, bad lighting, harsh shadows, flat shading, unshapely body, pixelated, duplicate limbs, bad perspective, morphed, distorted, glitch, malformed hands, distorted fingers, noisy background, overly saturated, unnatural colors, lens distortion, grainy, low detail"
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [
+        330.9299421813901,
+        444.09797216907606
+      ],
+      "size": [
+        398.0441381624996,
+        183.78355050606285
+      ],
+      "flags": {
+        "collapsed": true,
+        "pinned": false
+      },
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 119
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 236
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            69
+          ]
+        }
+      ],
+      "title": "Negative Prompt",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "pos": [
+        320.07650180528447,
+        370.2808707926814
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {
+        "collapsed": true,
+        "pinned": false
+      },
+      "order": 65,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 246
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 243
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            68
+          ]
+        }
+      ],
+      "title": "Positive Prompt",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 30,
+      "type": "ControlNetApplyAdvanced",
+      "pos": [
+        611.5087726329197,
+        -64.88594669304895
+      ],
+      "size": [
+        332.4742161132806,
+        186
+      ],
+      "flags": {},
+      "order": 73,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 68
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 69
+        },
+        {
+          "name": "control_net",
+          "type": "CONTROL_NET",
+          "link": 72
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 103
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "name": "strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength"
+          },
+          "link": 3780
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            53
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "slot_index": 1,
+          "links": [
+            54
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "ControlNetApplyAdvanced",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        0.7,
+        0,
+        1
+      ]
+    },
+    {
+      "id": 95,
+      "type": "Random Number",
+      "pos": [
+        -354.1270522549874,
+        -1532.7923217415482
+      ],
+      "size": [
+        270,
+        194
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NUMBER",
+          "type": "NUMBER",
+          "links": [
+            271,
+            304
+          ]
+        },
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "was-ns",
+        "ver": "3.0.1",
+        "Node name for S&R": "Random Number",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "integer",
+        2,
+        9999999999,
+        402578583404302,
+        "increment"
+      ]
+    },
+    {
+      "id": 106,
+      "type": "Display Any (rgthree)",
+      "pos": [
+        -149.54646339261458,
+        -1701.3207560355418
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "dir": 3,
+          "name": "source",
+          "type": "*",
+          "link": 304
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "rgthree-comfy",
+        "ver": "683836c46e898668936c433502504cc0627482c5",
+        "Node name for S&R": "Display Any (rgthree)",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "8122855839"
+      ]
+    },
+    {
+      "id": 93,
+      "type": "Image Save",
+      "pos": [
+        173.6955885954601,
+        -1445.3892587307985
+      ],
+      "size": [
+        314.1499938964844,
+        626
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 34,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "output_path",
+          "type": "STRING",
+          "widget": {
+            "name": "output_path"
+          },
+          "link": 274
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "files",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "Save Edgemap",
+      "properties": {
+        "cnr_id": "was-ns",
+        "ver": "3.0.1",
+        "Node name for S&R": "Image Save",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "[time(%Y-%m-%d)]",
+        "EDGEMAP",
+        "_",
+        1,
+        "false",
+        "jpg",
+        300,
+        100,
+        "true",
+        "false",
+        "false",
+        "false",
+        "true",
+        "true",
+        "true"
+      ]
+    },
+    {
+      "id": 105,
+      "type": "Image Save",
+      "pos": [
+        172.25411302944144,
+        -1611.9938750509566
+      ],
+      "size": [
+        314.1499938964844,
+        626
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 36,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "output_path",
+          "type": "STRING",
+          "widget": {
+            "name": "output_path"
+          },
+          "link": 302
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "files",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "Save Input",
+      "properties": {
+        "cnr_id": "was-ns",
+        "ver": "3.0.1",
+        "Node name for S&R": "Image Save",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "[time(%Y-%m-%d)]",
+        "INPUT",
+        "_",
+        1,
+        "false",
+        "jpg",
+        300,
+        50,
+        "true",
+        "false",
+        "false",
+        "false",
+        "true",
+        "true",
+        "true"
+      ]
+    },
+    {
+      "id": 92,
+      "type": "Image Save",
+      "pos": [
+        170.11741426737615,
+        -1524.6638313948245
+      ],
+      "size": [
+        314.1499938964844,
+        626
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "output_path",
+          "type": "STRING",
+          "widget": {
+            "name": "output_path"
+          },
+          "link": 272
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "files",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "Save Colormap",
+      "properties": {
+        "cnr_id": "was-ns",
+        "ver": "3.0.1",
+        "Node name for S&R": "Image Save",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "[time(%Y-%m-%d)]",
+        "COLORMAP",
+        "_",
+        1,
+        "false",
+        "jpg",
+        300,
+        50,
+        "true",
+        "false",
+        "false",
+        "false",
+        "true",
+        "true",
+        "true"
+      ]
+    },
+    {
+      "id": 107,
+      "type": "Image Save",
+      "pos": [
+        174.91755618855132,
+        -1693.2036866582137
+      ],
+      "size": [
+        314.1499938964844,
+        626
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 37,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "output_path",
+          "type": "STRING",
+          "widget": {
+            "name": "output_path"
+          },
+          "link": 317
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "files",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "Save Output",
+      "properties": {
+        "cnr_id": "was-ns",
+        "ver": "3.0.1",
+        "Node name for S&R": "Image Save",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "[time(%Y-%m-%d)]",
+        "OUTPUT",
+        "_",
+        1,
+        "false",
+        "jpg",
+        300,
+        50,
+        "true",
+        "false",
+        "false",
+        "false",
+        "true",
+        "true",
+        "true"
+      ]
+    },
+    {
+      "id": 112,
+      "type": "Anything Everywhere",
+      "pos": [
+        -796.6284029954365,
+        52.572864320628135
+      ],
+      "size": [
+        180.9,
+        66
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 71,
+      "mode": 0,
+      "inputs": [
+        {
+          "color_on": "#64B5F6",
+          "label": "IMAGE",
+          "name": "anything11",
+          "type": "IMAGE",
+          "link": 320
+        },
+        {
+          "label": "anything",
+          "name": "anything12",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "title": "Edgemap",
+      "properties": {
+        "cnr_id": "cg-use-everywhere",
+        "ver": "7.8.0",
+        "Node name for S&R": "Anything Everywhere",
+        "ue_properties": {
+          "version": "7.8",
+          "group_restricted": 0,
+          "color_restricted": 0,
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": "Edge",
+          "input_regex": "",
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "repeated_type_rule": 0,
+          "apply_to_unrepeated": 0,
+          "string_to_combo": 0,
+          "send_to_any": 0,
+          "next_input_index": 12
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 99,
+      "type": "PrimitiveString",
+      "pos": [
+        -270.62265841465023,
+        -1395.1278482623275
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            278
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "PrimitiveString",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "./output/"
+      ]
+    },
+    {
+      "id": 96,
+      "type": "Number to Text",
+      "pos": [
+        -167.0923105375331,
+        -1506.1403939901043
+      ],
+      "size": [
+        142.01666870117188,
+        26
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "number",
+          "type": "NUMBER",
+          "link": 271
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            272,
+            274,
+            279,
+            302,
+            317
+          ]
+        }
+      ],
+      "title": "Folder Path",
+      "properties": {
+        "cnr_id": "was-ns",
+        "ver": "3.0.1",
+        "Node name for S&R": "Number to Text",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 129,
+      "type": "ImagePNGSizeBits",
+      "pos": [
+        -1674.0416074046034,
+        -1889.083309090643
+      ],
+      "size": [
+        190.3166717529297,
+        26
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bits",
+          "type": "INT",
+          "links": [
+            352,
+            354
+          ]
+        }
+      ],
+      "title": "Edgemap",
+      "properties": {
+        "Node name for S&R": "ImagePNGSizeBits",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 130,
+      "type": "ImagePNGSizeBits",
+      "pos": [
+        -1670.1157924296926,
+        -1742.8517987781472
+      ],
+      "size": [
+        190.3166717529297,
+        26
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bits",
+          "type": "INT",
+          "links": [
+            353,
+            355
+          ]
+        }
+      ],
+      "title": "Colormap",
+      "properties": {
+        "Node name for S&R": "ImagePNGSizeBits",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 120,
+      "type": "ComfyMathExpression",
+      "pos": [
+        -1057.9874118296875,
+        -1981.9408131725722
+      ],
+      "size": [
+        210,
+        148
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "a",
+          "name": "values.a",
+          "type": "FLOAT,INT",
+          "link": 357
+        },
+        {
+          "label": "b",
+          "name": "values.b",
+          "shape": 7,
+          "type": "FLOAT,INT",
+          "link": 358
+        },
+        {
+          "label": "c",
+          "name": "values.c",
+          "shape": 7,
+          "type": "FLOAT,INT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            339,
+            373
+          ]
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "ComfyMathExpression",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "b / a"
+      ]
+    },
+    {
+      "id": 126,
+      "type": "easy showAnything",
+      "pos": [
+        -1054.7209718900724,
+        -1432.8832473992868
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "shape": 7,
+          "type": "*",
+          "link": 338
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "title": "Transferred bits",
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "ec4ca6717f539a8b8c48fa88645045846ca47669",
+        "Node name for S&R": "easy showAnything",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "400568"
+      ]
+    },
+    {
+      "id": 133,
+      "type": "ComfyMathExpression",
+      "pos": [
+        -1054.4445643861447,
+        -1772.5533983373996
+      ],
+      "size": [
+        210,
+        128
+      ],
+      "flags": {},
+      "order": 53,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "a",
+          "name": "values.a",
+          "type": "FLOAT,INT",
+          "link": 373
+        },
+        {
+          "label": "b",
+          "name": "values.b",
+          "shape": 7,
+          "type": "FLOAT,INT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            376
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "ComfyMathExpression",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "a * 100"
+      ]
+    },
+    {
+      "id": 114,
+      "type": "Anything Everywhere",
+      "pos": [
+        1022.0329168347047,
+        601.884121916246
+      ],
+      "size": [
+        180.9,
+        66
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 78,
+      "mode": 0,
+      "inputs": [
+        {
+          "color_on": "#64B5F6",
+          "label": "IMAGE",
+          "name": "anything12",
+          "type": "IMAGE",
+          "link": 322
+        },
+        {
+          "label": "anything",
+          "name": "anything13",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "title": "Output",
+      "properties": {
+        "cnr_id": "cg-use-everywhere",
+        "ver": "7.8.0",
+        "Node name for S&R": "Anything Everywhere",
+        "ue_properties": {
+          "version": "7.8",
+          "group_restricted": 0,
+          "color_restricted": 0,
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": "Output",
+          "input_regex": "",
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "repeated_type_rule": 0,
+          "apply_to_unrepeated": 0,
+          "string_to_combo": 0,
+          "send_to_any": 0,
+          "next_input_index": 13
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 111,
+      "type": "StringSizeBits",
+      "pos": [
+        -1661.6321278565526,
+        -1597.2465019120418
+      ],
+      "size": [
+        154.9999984741211,
+        26
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bits",
+          "type": "INT",
+          "links": [
+            331,
+            356
+          ]
+        }
+      ],
+      "title": "Prompt in Bits",
+      "properties": {
+        "Node name for S&R": "StringSizeBits",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 76,
+      "type": "easy imageScaleDownBy",
+      "pos": [
+        -1033.6583370389305,
+        59.17462763378619
+      ],
+      "size": [
+        210,
+        58.99319350193991
+      ],
+      "flags": {},
+      "order": 67,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 231
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            232,
+            320
+          ]
+        }
+      ],
+      "title": "Scale Edgemap Down By",
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "1.3.6",
+        "Node name for S&R": "easy imageScaleDownBy",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "scale_by": true
+          },
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        0.25
+      ]
+    },
+    {
+      "id": 169,
+      "type": "Anything Everywhere",
+      "pos": [
+        -2168.634746041673,
+        -474.8864192281586
+      ],
+      "size": [
+        181.36665954589844,
+        66
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 40,
+      "mode": 0,
+      "inputs": [
+        {
+          "color_on": "",
+          "label": "FLOAT",
+          "name": "anything11",
+          "type": "FLOAT",
+          "link": 424
+        },
+        {
+          "label": "anything",
+          "name": "anything12",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "title": "Colormap Scaling",
+      "properties": {
+        "cnr_id": "cg-use-everywhere",
+        "ver": "a3952a4480a07fc3df03ec8be315dfcd11bd5135",
+        "Node name for S&R": "Anything Everywhere",
+        "ue_properties": {
+          "version": "7.8",
+          "group_restricted": 0,
+          "color_restricted": 0,
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": "COLOR",
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "repeated_type_rule": 0,
+          "apply_to_unrepeated": 0,
+          "string_to_combo": 0,
+          "send_to_any": 0,
+          "next_input_index": 12
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 119,
+      "type": "ComfyMathExpression",
+      "pos": [
+        -1348.698431151807,
+        -1452.7766642799397
+      ],
+      "size": [
+        210,
+        168
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "a",
+          "name": "values.a",
+          "type": "FLOAT,INT",
+          "link": 354
+        },
+        {
+          "label": "b",
+          "name": "values.b",
+          "shape": 7,
+          "type": "FLOAT,INT",
+          "link": 355
+        },
+        {
+          "label": "c",
+          "name": "values.c",
+          "shape": 7,
+          "type": "FLOAT,INT",
+          "link": 356
+        },
+        {
+          "label": "d",
+          "name": "values.d",
+          "shape": 7,
+          "type": "FLOAT,INT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            338,
+            358
+          ]
+        }
+      ],
+      "title": "Sum",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "ComfyMathExpression",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "a + b + c + (32 * 2)"
+      ]
+    },
+    {
+      "id": 168,
+      "type": "Anything Everywhere",
+      "pos": [
+        -2162.3063255538254,
+        -661.6381496628817
+      ],
+      "size": [
+        181.36665954589844,
+        46
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 41,
+      "mode": 0,
+      "inputs": [
+        {
+          "color_on": "",
+          "label": "FLOAT",
+          "name": "anything",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": 423
+        },
+        {
+          "label": "anything",
+          "name": "anything11",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "title": "Edgemap Scaling",
+      "properties": {
+        "cnr_id": "cg-use-everywhere",
+        "ver": "a3952a4480a07fc3df03ec8be315dfcd11bd5135",
+        "Node name for S&R": "Anything Everywhere",
+        "ue_properties": {
+          "version": "7.8",
+          "group_restricted": 0,
+          "color_restricted": 0,
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": "Edge",
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "repeated_type_rule": 0,
+          "apply_to_unrepeated": 0,
+          "string_to_combo": 0,
+          "send_to_any": 0,
+          "next_input_index": 11
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 170,
+      "type": "Anything Everywhere",
+      "pos": [
+        -2154.0953689784646,
+        -269.1373351733119
+      ],
+      "size": [
+        181.36665954589844,
+        66
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 42,
+      "mode": 0,
+      "inputs": [
+        {
+          "color_on": "",
+          "label": "INT",
+          "name": "anything12",
+          "type": "INT",
+          "link": 425
+        },
+        {
+          "label": "anything",
+          "name": "anything13",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "title": "Prompt Tokens",
+      "properties": {
+        "cnr_id": "cg-use-everywhere",
+        "ver": "a3952a4480a07fc3df03ec8be315dfcd11bd5135",
+        "Node name for S&R": "Anything Everywhere",
+        "ue_properties": {
+          "version": "7.8",
+          "group_restricted": 0,
+          "color_restricted": 0,
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": "",
+          "input_regex": "max_tokens",
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "repeated_type_rule": 0,
+          "apply_to_unrepeated": 0,
+          "string_to_combo": 0,
+          "send_to_any": 0,
+          "next_input_index": 13
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 176,
+      "type": "easy showAnything",
+      "pos": [
+        -2171.9325604743985,
+        -102.86297312705234
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {},
+      "order": 43,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "shape": 7,
+          "type": "*",
+          "link": 545
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "ec4ca6717f539a8b8c48fa88645045846ca47669",
+        "Node name for S&R": "easy showAnything",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "0.65"
+      ]
+    },
+    {
+      "id": 73,
+      "type": "PreviewImage",
+      "pos": [
+        -1073.8129961510326,
+        1066.496052605237
+      ],
+      "size": [
+        210,
+        258
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "title": "Preview Colormap",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "PreviewImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 113,
+      "type": "Anything Everywhere",
+      "pos": [
+        -1087.1963766164986,
+        1012.6025698364738
+      ],
+      "size": [
+        180.9,
+        66
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 57,
+      "mode": 0,
+      "inputs": [
+        {
+          "color_on": "#64B5F6",
+          "label": "IMAGE",
+          "name": "anything12",
+          "type": "IMAGE",
+          "link": 321
+        },
+        {
+          "label": "anything",
+          "name": "anything13",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "title": "Colormap",
+      "properties": {
+        "cnr_id": "cg-use-everywhere",
+        "ver": "7.8.0",
+        "Node name for S&R": "Anything Everywhere",
+        "ue_properties": {
+          "version": "7.8",
+          "group_restricted": 0,
+          "color_restricted": 0,
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": "Color",
+          "input_regex": "",
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "repeated_type_rule": 0,
+          "apply_to_unrepeated": 0,
+          "string_to_combo": 0,
+          "send_to_any": 0,
+          "next_input_index": 13
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 60,
+      "type": "easy imageScaleDownBy",
+      "pos": [
+        -1373.3494412528344,
+        1011.7440085862943
+      ],
+      "size": [
+        235.96666564941407,
+        58.99319350193991
+      ],
+      "flags": {},
+      "order": 47,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 3311
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            184,
+            321
+          ]
+        }
+      ],
+      "title": "Image Scale Down By COLOR",
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "1.3.6",
+        "Node name for S&R": "easy imageScaleDownBy",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "scale_by": true
+          },
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        0.05
+      ]
+    },
+    {
+      "id": 43,
+      "type": "PreviewImage",
+      "pos": [
+        -1034.9884715137268,
+        -257.9452277952009
+      ],
+      "size": [
+        299.80628664156086,
+        258
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "title": "Preview Edgemap",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "PreviewImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 141,
+      "type": "easy showAnything",
+      "pos": [
+        -766.2932674691798,
+        -1751.951678313033
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {},
+      "order": 64,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "shape": 7,
+          "type": "*",
+          "link": 376
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "CR - %",
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "ec4ca6717f539a8b8c48fa88645045846ca47669",
+        "Node name for S&R": "easy showAnything",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "3"
+      ]
+    },
+    {
+      "id": 128,
+      "type": "ImagePNGSizeBits",
+      "pos": [
+        -1665.3090595709004,
+        -1986.1835255052335
+      ],
+      "size": [
+        190.3166717529297,
+        26
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bits",
+          "type": "INT",
+          "links": [
+            351,
+            357
+          ]
+        }
+      ],
+      "title": "Input Image",
+      "properties": {
+        "Node name for S&R": "ImagePNGSizeBits",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 122,
+      "type": "easy showAnything",
+      "pos": [
+        -1344.1585929907255,
+        -1889.094820754995
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "shape": 7,
+          "type": "*",
+          "link": 352
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "title": "Show bits",
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "ec4ca6717f539a8b8c48fa88645045846ca47669",
+        "Node name for S&R": "easy showAnything",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "132536"
+      ]
+    },
+    {
+      "id": 123,
+      "type": "easy showAnything",
+      "pos": [
+        -1346.028365764582,
+        -1743.5851606945223
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "shape": 7,
+          "type": "*",
+          "link": 353
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "title": "Show bits",
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "ec4ca6717f539a8b8c48fa88645045846ca47669",
+        "Node name for S&R": "easy showAnything",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "263240"
+      ]
+    },
+    {
+      "id": 124,
+      "type": "easy showAnything",
+      "pos": [
+        -1346.1821866123985,
+        -1598.565192094042
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "shape": 7,
+          "type": "*",
+          "link": 331
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "title": "Show bits",
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "ec4ca6717f539a8b8c48fa88645045846ca47669",
+        "Node name for S&R": "easy showAnything",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "4728"
+      ]
+    },
+    {
+      "id": 65,
+      "type": "VAEEncode",
+      "pos": [
+        558.8761375128729,
+        919.898708414951
+      ],
+      "size": [
+        141.80587249696077,
+        46.90287011868327
+      ],
+      "flags": {},
+      "order": 72,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 218
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 179
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            1024
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "VAEEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 72,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        297.2267043080597,
+        980.3290948994095
+      ],
+      "size": [
+        234.19090881347657,
+        46
+      ],
+      "flags": {},
+      "order": 68,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 216
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 217
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            218
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "ImageUpscaleWithModel",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 41,
+      "type": "PiDiNetPreprocessor",
+      "pos": [
+        -1356.8102702173487,
+        32.648972731415135
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 56,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 3309
+        },
+        {
+          "name": "resolution",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "resolution"
+          },
+          "link": 228
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            231
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui_controlnet_aux",
+        "ver": "1.1.3",
+        "Node name for S&R": "PiDiNetPreprocessor",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "enable",
+        384
+      ]
+    },
+    {
+      "id": 77,
+      "type": "easy imageSizeBySide",
+      "pos": [
+        -1347.16385007878,
+        -171.92155691726208
+      ],
+      "size": [
+        210,
+        112
+      ],
+      "flags": {},
+      "order": 46,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 3310
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resolution",
+          "type": "INT",
+          "links": [
+            228
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "1.3.6",
+        "Node name for S&R": "easy imageSizeBySide",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "Shortest",
+        "819"
+      ]
+    },
+    {
+      "id": 53,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        296.23547514879624,
+        73.28159318586215
+      ],
+      "size": [
+        234.19090881347657,
+        46
+      ],
+      "flags": {},
+      "order": 70,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 105
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 232
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            103
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "ImageUpscaleWithModel",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 127,
+      "type": "easy showAnything",
+      "pos": [
+        -773.6329073438277,
+        -1982.008271378643
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {},
+      "order": 52,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "shape": 7,
+          "type": "*",
+          "link": 339
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            1136
+          ]
+        }
+      ],
+      "title": "Compression Rate",
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "ec4ca6717f539a8b8c48fa88645045846ca47669",
+        "Node name for S&R": "easy showAnything",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "0.03876274453639692"
+      ]
+    },
+    {
+      "id": 101,
+      "type": "easy saveText",
+      "pos": [
+        177.80739259607765,
+        -1350.217625710682
+      ],
+      "size": [
+        270,
+        150
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 51,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "output_file_path",
+          "type": "STRING",
+          "widget": {
+            "name": "output_file_path"
+          },
+          "link": 300
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "Save Prompt",
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "ec4ca6717f539a8b8c48fa88645045846ca47669",
+        "Node name for S&R": "easy saveText",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "",
+        "PROMPT",
+        "txt",
+        true
+      ]
+    },
+    {
+      "id": 100,
+      "type": "StringConcatenate",
+      "pos": [
+        -10.813816519094345,
+        -1374.8841994007682
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": 278
+        },
+        {
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 279
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            300,
+            1155
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "StringConcatenate",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 2,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        -33.86314158121118,
+        619.2049188965099
+      ],
+      "size": [
+        330,
+        100
+      ],
+      "flags": {
+        "pinned": false
+      },
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            118
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 1,
+          "links": [
+            119,
+            246
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 2,
+          "links": [
+            8,
+            179
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "CheckpointLoaderSimple",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "Juggernaut-XL_v9.safetensors"
+      ]
+    },
+    {
+      "id": 51,
+      "type": "Anything Everywhere",
+      "pos": [
+        -1551.5800258648608,
+        438.26595949061607
+      ],
+      "size": [
+        180.9,
+        46
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 49,
+      "mode": 0,
+      "inputs": [
+        {
+          "color_on": "#42A5F5",
+          "label": "IMAGE",
+          "name": "anything",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 3313
+        },
+        {
+          "label": "anything",
+          "name": "anything11",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "title": "Input Image",
+      "properties": {
+        "cnr_id": "cg-use-everywhere",
+        "ver": "7.8.0",
+        "Node name for S&R": "Anything Everywhere",
+        "ue_properties": {
+          "version": "7.8",
+          "group_restricted": 0,
+          "color_restricted": 0,
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": "Input",
+          "input_regex": "",
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "repeated_type_rule": 0,
+          "apply_to_unrepeated": 0,
+          "string_to_combo": 0,
+          "send_to_any": 0,
+          "next_input_index": 11
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 171,
+      "type": "ComfyMathExpression",
+      "pos": [
+        -2410.5826100538684,
+        -137.36971713133843
+      ],
+      "size": [
+        210,
+        128
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "a",
+          "name": "values.a",
+          "type": "FLOAT,INT",
+          "link": 541
+        },
+        {
+          "label": "b",
+          "name": "values.b",
+          "shape": 7,
+          "type": "FLOAT,INT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            545,
+            863
+          ]
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "ComfyMathExpression",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "1.0 - a * (1.0 - 0.65)"
+      ]
+    },
+    {
+      "id": 166,
+      "type": "ComfyMathExpression",
+      "pos": [
+        -2417.46617211229,
+        -504.4559930153382
+      ],
+      "size": [
+        210,
+        128
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "a",
+          "name": "values.a",
+          "type": "FLOAT,INT",
+          "link": 420
+        },
+        {
+          "label": "b",
+          "name": "values.b",
+          "shape": 7,
+          "type": "FLOAT,INT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            424
+          ]
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "ComfyMathExpression",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "0.005 + a * (0.15 - 0.005)"
+      ]
+    },
+    {
+      "id": 125,
+      "type": "easy showAnything",
+      "pos": [
+        -1342.579946009487,
+        -2081.580513616761
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "shape": 7,
+          "type": "*",
+          "link": 351
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Show bits",
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "ec4ca6717f539a8b8c48fa88645045846ca47669",
+        "Node name for S&R": "easy showAnything",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "10333840"
+      ]
+    },
+    {
+      "id": 165,
+      "type": "ComfyMathExpression",
+      "pos": [
+        -2415.523683056797,
+        -690.7373116088625
+      ],
+      "size": [
+        210,
+        128
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "a",
+          "name": "values.a",
+          "type": "FLOAT,INT",
+          "link": 421
+        },
+        {
+          "label": "b",
+          "name": "values.b",
+          "shape": 7,
+          "type": "FLOAT,INT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            423
+          ]
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "ComfyMathExpression",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "0.005 + a * (0.20 - 0.005)"
+      ]
+    },
+    {
+      "id": 202,
+      "type": "StringConcatenate",
+      "pos": [
+        -140.24892053104503,
+        -1109.3651810536694
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 69,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 1139
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            1148
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "StringConcatenate",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "compression_rate: ",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 200,
+      "type": "Number to String",
+      "pos": [
+        -359.8210271191056,
+        -1110.112197258858
+      ],
+      "size": [
+        331.780373614164,
+        83.86766874288969
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 63,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "number",
+          "type": "NUMBER",
+          "link": 1136
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            1139
+          ]
+        }
+      ],
+      "title": "Compression Rate",
+      "properties": {
+        "cnr_id": "was-ns",
+        "ver": "3.0.1",
+        "Node name for S&R": "Number to String",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 232,
+      "type": "Float to String",
+      "pos": [
+        -339.1692934434868,
+        -1042.893919928279
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 81,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "float_",
+          "type": "FLOAT",
+          "widget": {
+            "name": "float_"
+          },
+          "link": 3684
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            3685
+          ]
+        }
+      ],
+      "title": "CLIP",
+      "properties": {
+        "cnr_id": "mikey_nodes",
+        "ver": "1.0.5",
+        "Node name for S&R": "Float to String",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        0,
+        "false"
+      ]
+    },
+    {
+      "id": 1,
+      "type": "KSampler",
+      "pos": [
+        635.3033498999155,
+        361.9506192698357
+      ],
+      "size": [
+        331.87249687127496,
+        267.63381736770793
+      ],
+      "flags": {
+        "pinned": false
+      },
+      "order": 75,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 118
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 53
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 54
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 1023
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": 863
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "KSampler",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        434177236368344,
+        "randomize",
+        30,
+        8.5,
+        "euler_ancestral",
+        "normal",
+        0.08
+      ]
+    },
+    {
+      "id": 231,
+      "type": "ImageSimilarityScores",
+      "pos": [
+        -1122.6084188799268,
+        -907.4685810345585
+      ],
+      "size": [
+        245.65,
+        46
+      ],
+      "flags": {},
+      "order": 79,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 3682
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 3683
+        }
+      ],
+      "outputs": [
+        {
+          "name": "clip_similarity",
+          "type": "FLOAT",
+          "links": [
+            3684,
+            3691
+          ]
+        },
+        {
+          "name": "lpips_similarity",
+          "type": "FLOAT",
+          "links": [
+            3687,
+            3692
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "similarity-score",
+        "ver": "dae16fe828bcfd66e44d3de74bf6fadcc2c1c1f1",
+        "Node name for S&R": "ImageSimilarityScores",
+        "aux_id": "risunobushi/ComfyUI-Similarity-Score",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 240,
+      "type": "ImageQualityMetricsNode",
+      "pos": [
+        -1260.231898254966,
+        -1124.1120717477145
+      ],
+      "size": [
+        409.4499877929687,
+        138
+      ],
+      "flags": {},
+      "order": 80,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image_original",
+          "type": "IMAGE",
+          "link": 3761
+        },
+        {
+          "name": "image_generated",
+          "type": "IMAGE",
+          "link": 3760
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MSE",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "PSNR",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "SSIM",
+          "type": "FLOAT",
+          "links": [
+            3755,
+            3762
+          ]
+        },
+        {
+          "name": "HASH_DISTANCE",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "REPORT_TEXT",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "aux_id": "claudia2020shen/comfyui-image-metrics",
+        "ver": "8ee4ea5e2a3fcaba167040a4016e643ea09fa6a1",
+        "Node name for S&R": "ImageQualityMetricsNode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        8
+      ]
+    },
+    {
+      "id": 236,
+      "type": "easy showAnything",
+      "pos": [
+        -778.1284911084148,
+        -984.3101773655978
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {},
+      "order": 82,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "shape": 7,
+          "type": "*",
+          "link": 3691
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "CLIP",
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "ec4ca6717f539a8b8c48fa88645045846ca47669",
+        "Node name for S&R": "easy showAnything",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "0.8959680795669556"
+      ]
+    },
+    {
+      "id": 237,
+      "type": "easy showAnything",
+      "pos": [
+        -782.1390971064596,
+        -835.1306937948752
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {},
+      "order": 84,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "shape": 7,
+          "type": "*",
+          "link": 3692
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "LIPIPS",
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "ec4ca6717f539a8b8c48fa88645045846ca47669",
+        "Node name for S&R": "easy showAnything",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "0.33391743898391724"
+      ]
+    },
+    {
+      "id": 243,
+      "type": "easy showAnything",
+      "pos": [
+        -778.2095762996577,
+        -1134.02440147799
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {},
+      "order": 86,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "shape": 7,
+          "type": "*",
+          "link": 3762
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "SSIM",
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "ec4ca6717f539a8b8c48fa88645045846ca47669",
+        "Node name for S&R": "easy showAnything",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "0.48703048392654064"
+      ]
+    },
+    {
+      "id": 167,
+      "type": "ComfyMathExpression",
+      "pos": [
+        -2417.4873965906936,
+        -318.8397661282643
+      ],
+      "size": [
+        210,
+        128
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "a",
+          "name": "values.a",
+          "type": "FLOAT,INT",
+          "link": 422
+        },
+        {
+          "label": "b",
+          "name": "values.b",
+          "shape": 7,
+          "type": "FLOAT,INT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            425
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "ComfyMathExpression",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "32 + a * (768 - 32)"
+      ]
+    },
+    {
+      "id": 244,
+      "type": "ComfyMathExpression",
+      "pos": [
+        -2407.0396056786512,
+        53.94665502615398
+      ],
+      "size": [
+        210,
+        128
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "a",
+          "name": "values.a",
+          "type": "FLOAT,INT",
+          "link": 3779
+        },
+        {
+          "label": "b",
+          "name": "values.b",
+          "shape": 7,
+          "type": "FLOAT,INT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            3780
+          ]
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "ComfyMathExpression",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "0.0 + a * (0.8 - 0.0)"
+      ]
+    },
+    {
+      "id": 233,
+      "type": "Float to String",
+      "pos": [
+        -344.4000464093735,
+        -975.493029370685
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 83,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "float_",
+          "type": "FLOAT",
+          "widget": {
+            "name": "float_"
+          },
+          "link": 3687
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            3686
+          ]
+        }
+      ],
+      "title": "LPIPS",
+      "properties": {
+        "cnr_id": "mikey_nodes",
+        "ver": "1.0.5",
+        "Node name for S&R": "Float to String",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        0,
+        "false"
+      ]
+    },
+    {
+      "id": 221,
+      "type": "Float to String",
+      "pos": [
+        -357.4240018978215,
+        -901.416765343224
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "float_",
+          "type": "FLOAT",
+          "widget": {
+            "name": "float_"
+          },
+          "link": 1202
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            1201
+          ]
+        }
+      ],
+      "title": "Rate-Control",
+      "properties": {
+        "cnr_id": "mikey_nodes",
+        "ver": "1.0.5",
+        "Node name for S&R": "Float to String",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        0,
+        "false"
+      ]
+    },
+    {
+      "id": 241,
+      "type": "Float to String",
+      "pos": [
+        -343.66286329206554,
+        -819.541108587047
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 85,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "float_",
+          "type": "FLOAT",
+          "widget": {
+            "name": "float_"
+          },
+          "link": 3755
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            3756
+          ]
+        }
+      ],
+      "title": "SSIM",
+      "properties": {
+        "cnr_id": "mikey_nodes",
+        "ver": "1.0.5",
+        "Node name for S&R": "Float to String",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        0,
+        "false"
+      ]
+    },
+    {
+      "id": 205,
+      "type": "StringConcatenate",
+      "pos": [
+        -148.0161891092254,
+        -1045.8063733835456
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 87,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 3685
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            1149
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "StringConcatenate",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "clip_similarity: ",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 234,
+      "type": "StringConcatenate",
+      "pos": [
+        -155.18150548042368,
+        -976.3572839017435
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 88,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 3686
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            3688
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "StringConcatenate",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "lpips_similarity: ",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 218,
+      "type": "StringConcatenate",
+      "pos": [
+        -158.46610155401757,
+        -896.8546917463586
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 44,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 1201
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            3689
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "StringConcatenate",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "Rate: ",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 239,
+      "type": "StringConcatenate",
+      "pos": [
+        -153.9485580584973,
+        -813.7202915981201
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 89,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 3756
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            3758
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "StringConcatenate",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "ssim: ",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 235,
+      "type": "StringConcatenate",
+      "pos": [
+        56.45031669184196,
+        -932.0219693549411
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 91,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": 3688
+        },
+        {
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 3689
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            3757
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "StringConcatenate",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "",
+        "",
+        ","
+      ]
+    },
+    {
+      "id": 213,
+      "type": "StringConcatenate",
+      "pos": [
+        53.80837303765166,
+        -1078.6052718550702
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 90,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": 1148
+        },
+        {
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 1149
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            1153
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "StringConcatenate",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        " ",
+        "",
+        ","
+      ]
+    },
+    {
+      "id": 242,
+      "type": "StringConcatenate",
+      "pos": [
+        96.68226836989605,
+        -832.0225677764582
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 92,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": 3757
+        },
+        {
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 3758
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            3759
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "StringConcatenate",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "",
+        "",
+        ","
+      ]
+    },
+    {
+      "id": 215,
+      "type": "StringConcatenate",
+      "pos": [
+        248.50162664062086,
+        -944.8505386361483
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 93,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": 1153
+        },
+        {
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 3759
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            3339
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "StringConcatenate",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        " ",
+        "",
+        ","
+      ]
+    },
+    {
+      "id": 216,
+      "type": "easy saveText",
+      "pos": [
+        432.83200097405654,
+        -1015.9209054131492
+      ],
+      "size": [
+        270,
+        150
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 94,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 3339
+        },
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "output_file_path",
+          "type": "STRING",
+          "widget": {
+            "name": "output_file_path"
+          },
+          "link": 1155
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "Save Scores",
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "ec4ca6717f539a8b8c48fa88645045846ca47669",
+        "Node name for S&R": "easy saveText",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "",
+        "RESULTS",
+        "txt",
+        true
+      ]
+    },
+    {
+      "id": 224,
+      "type": "ImageScaleToTotalPixels",
+      "pos": [
+        -2050.6198197619474,
+        342.33104523862545
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 3307
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3308,
+            3309,
+            3310,
+            3311,
+            3312,
+            3313,
+            3314,
+            3682,
+            3761
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "ImageScaleToTotalPixels",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "nearest-exact",
+        0.8,
+        1
+      ]
+    },
+    {
+      "id": 225,
+      "type": "GetImageSize",
+      "pos": [
+        -2004.7940137704688,
+        493.33552639771557
+      ],
+      "size": [
+        140,
+        66
+      ],
+      "flags": {},
+      "order": 50,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 3314
+        }
+      ],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            3315
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            3337
+          ]
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "GetImageSize",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 226,
+      "type": "easy showAnything",
+      "pos": [
+        -2043.6645312308544,
+        629.3898515588827
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {},
+      "order": 61,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "shape": 7,
+          "type": "*",
+          "link": 3315
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Width",
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "ec4ca6717f539a8b8c48fa88645045846ca47669",
+        "Node name for S&R": "easy showAnything",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "819"
+      ]
+    },
+    {
+      "id": 227,
+      "type": "easy showAnything",
+      "pos": [
+        -2049.760622283401,
+        799.6388395387353
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {},
+      "order": 62,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "shape": 7,
+          "type": "*",
+          "link": 3337
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Height",
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "ec4ca6717f539a8b8c48fa88645045846ca47669",
+        "Node name for S&R": "easy showAnything",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "1024"
+      ]
+    },
+    {
+      "id": 63,
+      "type": "GetImageSizeRatio",
+      "pos": [
+        -1367.5346000267662,
+        1127.1858355906477
+      ],
+      "size": [
+        177.17272033691407,
+        66
+      ],
+      "flags": {},
+      "order": 48,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 3312
+        }
+      ],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            145,
+            662
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            146,
+            663
+          ]
+        },
+        {
+          "name": "ratio",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "controlaltai-nodes",
+        "ver": "1.1.4",
+        "Node name for S&R": "GetImageSizeRatio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 178,
+      "type": "easy showAnything",
+      "pos": [
+        -1387.153248089203,
+        1255.0308414614353
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {},
+      "order": 58,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "shape": 7,
+          "type": "*",
+          "link": 662
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Width",
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "ec4ca6717f539a8b8c48fa88645045846ca47669",
+        "Node name for S&R": "easy showAnything",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "819"
+      ]
+    },
+    {
+      "id": 179,
+      "type": "easy showAnything",
+      "pos": [
+        -1306.4662899092077,
+        1253.8747711529556
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {},
+      "order": 60,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "shape": 7,
+          "type": "*",
+          "link": 663
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Height",
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "ec4ca6717f539a8b8c48fa88645045846ca47669",
+        "Node name for S&R": "easy showAnything",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "1024"
+      ]
+    },
+    {
+      "id": 191,
+      "type": "PrimitiveInt",
+      "pos": [
+        302.2162291364521,
+        1090.8335240614776
+      ],
+      "size": [
+        320,
+        90
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            1025
+          ]
+        }
+      ],
+      "title": "Number of Output Images to Generate",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "PrimitiveInt",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        1,
+        "fixed"
+      ]
+    },
+    {
+      "id": 190,
+      "type": "RepeatLatentBatch",
+      "pos": [
+        731.16908714638,
+        1070.7000474864772
+      ],
+      "size": [
+        210,
+        60
+      ],
+      "flags": {},
+      "order": 74,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 1024
+        },
+        {
+          "name": "amount",
+          "type": "INT",
+          "widget": {
+            "name": "amount"
+          },
+          "link": 1025
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            1023
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.0",
+        "Node name for S&R": "RepeatLatentBatch",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        1
+      ]
+    },
+    {
+      "id": 6,
+      "type": "VAEDecode",
+      "pos": [
+        963.4404789514427,
+        674.3515492759761
+      ],
+      "size": [
+        320,
+        50
+      ],
+      "flags": {
+        "collapsed": true,
+        "pinned": false
+      },
+      "order": 76,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 7
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            121,
+            322,
+            3683,
+            3760
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "VAEDecode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 46,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -1363.6516630309677,
+        265.1569792775461
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            84
+          ]
+        }
+      ],
+      "title": "Prompt for VLM",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "PrimitiveStringMultiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "Your goal is to describe the image as faithfully and accurately as possible, such that a different generative model, will be able to reproduce an approximation of this same image. Go into detail about the specific location, shape and color of objects, terrain and other parts of the image, such that an accurate representation can be created. Use very accurate and specific language. Very important to mention the color of everything in the scene, particular background color. The most important thing to describe is of course the main subject of the scene. Try to be consize and instead writing in natural language, provide a list of keywords."
+      ]
+    },
+    {
+      "id": 47,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -1162.0958094644259,
+        266.265578419425
+      ],
+      "size": [
+        322.0229897285253,
+        88
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 15,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            86
+          ]
+        }
+      ],
+      "title": "Base Prompt",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "PrimitiveStringMultiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "high quality, highly detailed, realistic textures, natural lighting, sharp focus, photorealistic, high resolution, consistent lighting, coherent geometry, no distortions,\n\n"
+      ]
+    },
+    {
+      "id": 48,
+      "type": "StringConcatenate",
+      "pos": [
+        -969.8625734697977,
+        340.48524303834614
+      ],
+      "size": [
+        210,
+        166
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 54,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": 85
+        },
+        {
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 86
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            243,
+            323
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "StringConcatenate",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 50,
+      "type": "ShowText|pysssss",
+      "pos": [
+        -995.2264139810007,
+        581.2786438192861
+      ],
+      "size": [
+        211.38537595363368,
+        289.0505251293316
+      ],
+      "flags": {},
+      "order": 55,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 91
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "Show Text",
+      "properties": {
+        "cnr_id": "comfyui-custom-scripts",
+        "ver": "1.2.5",
+        "Node name for S&R": "ShowText|pysssss",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "- sheep, white wool, standing, facing camera\n- green grass field, foreground\n- trees, dark green foliage, left side background\n- bushes, dense, dark green, mid-ground\n- distant hills, rolling terrain, muted greens and browns\n- sky, overcast, pale grayish-white with soft clouds\n- sheep grazing, scattered throughout middle ground\n- horizon line, low, tree-covered ridge in distance\n- natural lighting, diffused daylight"
+      ]
+    },
+    {
+      "id": 45,
+      "type": "AILab_QwenVL_GGUF_Advanced",
+      "pos": [
+        -1376.952021724069,
+        335.64290626113126
+      ],
+      "size": [
+        350,
+        520
+      ],
+      "flags": {},
+      "order": 45,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 3308
+        },
+        {
+          "name": "video",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "custom_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "custom_prompt"
+          },
+          "link": 84
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RESPONSE",
+          "type": "STRING",
+          "links": [
+            85,
+            91
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-qwenvl",
+        "ver": "2.1.1",
+        "Node name for S&R": "AILab_QwenVL_GGUF_Advanced",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "model_name": true,
+            "device": true,
+            "preset_prompt": true,
+            "custom_prompt": true,
+            "max_tokens": true,
+            "temperature": true,
+            "top_p": true,
+            "repetition_penalty": true,
+            "frame_count": true,
+            "ctx": true,
+            "n_batch": true,
+            "gpu_layers": true,
+            "image_max_tokens": true,
+            "top_k": true,
+            "pool_size": true,
+            "keep_model_loaded": true,
+            "seed": true
+          },
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+        "auto",
+        "🖼️ Ultra Detailed Description",
+        "",
+        1024,
+        0.3,
+        0.9,
+        1.2,
+        16,
+        4096,
+        512,
+        4,
+        4096,
+        20,
+        4194304,
+        false,
+        851377067,
+        "randomize"
+      ],
+      "color": "#474539",
+      "bgcolor": "#2c4045"
+    },
+    {
+      "id": 115,
+      "type": "Anything Everywhere",
+      "pos": [
+        -938.9734649703955,
+        271.87731201453744
+      ],
+      "size": [
+        180.9,
+        66
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 66,
+      "mode": 0,
+      "inputs": [
+        {
+          "color_on": "",
+          "label": "STRING",
+          "name": "anything12",
+          "type": "STRING",
+          "link": 323
+        },
+        {
+          "label": "anything",
+          "name": "anything13",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "title": "Output Prompt",
+      "properties": {
+        "cnr_id": "cg-use-everywhere",
+        "ver": "7.8.0",
+        "Node name for S&R": "Anything Everywhere",
+        "ue_properties": {
+          "version": "7.8",
+          "group_restricted": 0,
+          "color_restricted": 0,
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": "Prompt",
+          "input_regex": "",
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "repeated_type_rule": 0,
+          "apply_to_unrepeated": 0,
+          "string_to_combo": 0,
+          "send_to_any": 0,
+          "next_input_index": 13
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 44,
+      "type": "Image Comparer (rgthree)",
+      "pos": [
+        1322.809755751508,
+        200.048540128192
+      ],
+      "size": [
+        532.2607808116084,
+        783.3718061900411
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 77,
+      "mode": 0,
+      "inputs": [
+        {
+          "dir": 3,
+          "name": "image_a",
+          "type": "IMAGE",
+          "link": 121
+        },
+        {
+          "dir": 3,
+          "name": "image_b",
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "title": "Compare with Input",
+      "properties": {
+        "cnr_id": "rgthree-comfy",
+        "ver": "8ff50e4521881eca1fe26aec9615fc9362474931",
+        "comparer_mode": "Slide",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        [
+          {
+            "name": "A",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_gsxpg_00517_.png&type=temp&subfolder=&rand=0.9569255697465205"
+          },
+          {
+            "name": "B",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_gsxpg_00518_.png&type=temp&subfolder=&rand=0.12914837131108625"
+          }
+        ]
+      ]
+    },
+    {
+      "id": 164,
+      "type": "SemanticRateSlider",
+      "pos": [
+        -2755.559978801364,
+        -511.38391753172147
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "q",
+          "type": "FLOAT",
+          "links": [
+            420,
+            421,
+            422,
+            541,
+            1202,
+            3779
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SemanticRateSlider",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        1
+      ]
+    },
+    {
+      "id": 7,
+      "type": "LoadImage",
+      "pos": [
+        -2784.7289909387914,
+        340.88477086244313
+      ],
+      "size": [
+        667.2108893804289,
+        564.0569836706811
+      ],
+      "flags": {
+        "pinned": false
+      },
+      "order": 17,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            3307
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "photo-1616902509409-a624c4f31a56.png",
+        "image"
+      ],
+      "color": "#233",
+      "bgcolor": "#355"
+    }
+  ],
+  "links": [
+    [
+      7,
+      1,
+      0,
+      6,
+      0,
+      "LATENT"
+    ],
+    [
+      8,
+      2,
+      2,
+      6,
+      1,
+      "VAE"
+    ],
+    [
+      53,
+      30,
+      0,
+      1,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      54,
+      30,
+      1,
+      1,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      68,
+      4,
+      0,
+      30,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      69,
+      5,
+      0,
+      30,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      72,
+      42,
+      0,
+      30,
+      2,
+      "CONTROL_NET"
+    ],
+    [
+      84,
+      46,
+      0,
+      45,
+      2,
+      "STRING"
+    ],
+    [
+      85,
+      45,
+      0,
+      48,
+      0,
+      "STRING"
+    ],
+    [
+      86,
+      47,
+      0,
+      48,
+      1,
+      "STRING"
+    ],
+    [
+      91,
+      45,
+      0,
+      50,
+      0,
+      "STRING"
+    ],
+    [
+      103,
+      53,
+      0,
+      30,
+      3,
+      "IMAGE"
+    ],
+    [
+      105,
+      54,
+      0,
+      53,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      118,
+      2,
+      0,
+      1,
+      0,
+      "MODEL"
+    ],
+    [
+      119,
+      2,
+      1,
+      5,
+      0,
+      "CLIP"
+    ],
+    [
+      121,
+      6,
+      0,
+      44,
+      0,
+      "IMAGE"
+    ],
+    [
+      145,
+      63,
+      0,
+      64,
+      1,
+      "INT"
+    ],
+    [
+      146,
+      63,
+      1,
+      64,
+      2,
+      "INT"
+    ],
+    [
+      179,
+      2,
+      2,
+      65,
+      1,
+      "VAE"
+    ],
+    [
+      184,
+      60,
+      0,
+      64,
+      0,
+      "IMAGE"
+    ],
+    [
+      216,
+      71,
+      0,
+      72,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      217,
+      64,
+      0,
+      72,
+      1,
+      "IMAGE"
+    ],
+    [
+      218,
+      72,
+      0,
+      65,
+      0,
+      "IMAGE"
+    ],
+    [
+      228,
+      77,
+      0,
+      41,
+      1,
+      "INT"
+    ],
+    [
+      231,
+      41,
+      0,
+      76,
+      0,
+      "IMAGE"
+    ],
+    [
+      232,
+      76,
+      0,
+      53,
+      1,
+      "IMAGE"
+    ],
+    [
+      236,
+      78,
+      0,
+      5,
+      1,
+      "STRING"
+    ],
+    [
+      243,
+      48,
+      0,
+      4,
+      1,
+      "STRING"
+    ],
+    [
+      246,
+      2,
+      1,
+      4,
+      0,
+      "CLIP"
+    ],
+    [
+      271,
+      95,
+      0,
+      96,
+      0,
+      "NUMBER"
+    ],
+    [
+      272,
+      96,
+      0,
+      92,
+      1,
+      "STRING"
+    ],
+    [
+      274,
+      96,
+      0,
+      93,
+      1,
+      "STRING"
+    ],
+    [
+      278,
+      99,
+      0,
+      100,
+      0,
+      "STRING"
+    ],
+    [
+      279,
+      96,
+      0,
+      100,
+      1,
+      "STRING"
+    ],
+    [
+      300,
+      100,
+      0,
+      101,
+      2,
+      "STRING"
+    ],
+    [
+      302,
+      96,
+      0,
+      105,
+      1,
+      "STRING"
+    ],
+    [
+      304,
+      95,
+      0,
+      106,
+      0,
+      "NUMBER"
+    ],
+    [
+      317,
+      96,
+      0,
+      107,
+      1,
+      "STRING"
+    ],
+    [
+      320,
+      76,
+      0,
+      112,
+      0,
+      "IMAGE"
+    ],
+    [
+      321,
+      60,
+      0,
+      113,
+      0,
+      "IMAGE"
+    ],
+    [
+      322,
+      6,
+      0,
+      114,
+      0,
+      "IMAGE"
+    ],
+    [
+      323,
+      48,
+      0,
+      115,
+      0,
+      "STRING"
+    ],
+    [
+      331,
+      111,
+      0,
+      124,
+      0,
+      "INT"
+    ],
+    [
+      338,
+      119,
+      1,
+      126,
+      0,
+      "INT"
+    ],
+    [
+      339,
+      120,
+      0,
+      127,
+      0,
+      "FLOAT"
+    ],
+    [
+      351,
+      128,
+      0,
+      125,
+      0,
+      "INT"
+    ],
+    [
+      352,
+      129,
+      0,
+      122,
+      0,
+      "INT"
+    ],
+    [
+      353,
+      130,
+      0,
+      123,
+      0,
+      "INT"
+    ],
+    [
+      354,
+      129,
+      0,
+      119,
+      0,
+      "INT"
+    ],
+    [
+      355,
+      130,
+      0,
+      119,
+      1,
+      "INT"
+    ],
+    [
+      356,
+      111,
+      0,
+      119,
+      2,
+      "INT"
+    ],
+    [
+      357,
+      128,
+      0,
+      120,
+      0,
+      "INT"
+    ],
+    [
+      358,
+      119,
+      1,
+      120,
+      1,
+      "INT"
+    ],
+    [
+      373,
+      120,
+      0,
+      133,
+      0,
+      "FLOAT"
+    ],
+    [
+      376,
+      133,
+      1,
+      141,
+      0,
+      "INT"
+    ],
+    [
+      420,
+      164,
+      0,
+      166,
+      0,
+      "FLOAT"
+    ],
+    [
+      421,
+      164,
+      0,
+      165,
+      0,
+      "FLOAT"
+    ],
+    [
+      422,
+      164,
+      0,
+      167,
+      0,
+      "FLOAT"
+    ],
+    [
+      423,
+      165,
+      0,
+      168,
+      0,
+      "FLOAT"
+    ],
+    [
+      424,
+      166,
+      0,
+      169,
+      0,
+      "FLOAT"
+    ],
+    [
+      425,
+      167,
+      1,
+      170,
+      0,
+      "INT"
+    ],
+    [
+      541,
+      164,
+      0,
+      171,
+      0,
+      "FLOAT"
+    ],
+    [
+      545,
+      171,
+      0,
+      176,
+      0,
+      "FLOAT"
+    ],
+    [
+      662,
+      63,
+      0,
+      178,
+      0,
+      "INT"
+    ],
+    [
+      663,
+      63,
+      1,
+      179,
+      0,
+      "INT"
+    ],
+    [
+      863,
+      171,
+      0,
+      1,
+      4,
+      "FLOAT"
+    ],
+    [
+      1023,
+      190,
+      0,
+      1,
+      3,
+      "LATENT"
+    ],
+    [
+      1024,
+      65,
+      0,
+      190,
+      0,
+      "LATENT"
+    ],
+    [
+      1025,
+      191,
+      0,
+      190,
+      1,
+      "INT"
+    ],
+    [
+      1136,
+      127,
+      0,
+      200,
+      0,
+      "NUMBER"
+    ],
+    [
+      1139,
+      200,
+      0,
+      202,
+      0,
+      "STRING"
+    ],
+    [
+      1148,
+      202,
+      0,
+      213,
+      0,
+      "STRING"
+    ],
+    [
+      1149,
+      205,
+      0,
+      213,
+      1,
+      "STRING"
+    ],
+    [
+      1153,
+      213,
+      0,
+      215,
+      0,
+      "STRING"
+    ],
+    [
+      1155,
+      100,
+      0,
+      216,
+      2,
+      "STRING"
+    ],
+    [
+      1201,
+      221,
+      0,
+      218,
+      0,
+      "STRING"
+    ],
+    [
+      1202,
+      164,
+      0,
+      221,
+      0,
+      "FLOAT"
+    ],
+    [
+      3307,
+      7,
+      0,
+      224,
+      0,
+      "IMAGE"
+    ],
+    [
+      3308,
+      224,
+      0,
+      45,
+      0,
+      "IMAGE"
+    ],
+    [
+      3309,
+      224,
+      0,
+      41,
+      0,
+      "IMAGE"
+    ],
+    [
+      3310,
+      224,
+      0,
+      77,
+      0,
+      "IMAGE"
+    ],
+    [
+      3311,
+      224,
+      0,
+      60,
+      0,
+      "IMAGE"
+    ],
+    [
+      3312,
+      224,
+      0,
+      63,
+      0,
+      "IMAGE"
+    ],
+    [
+      3313,
+      224,
+      0,
+      51,
+      0,
+      "IMAGE"
+    ],
+    [
+      3314,
+      224,
+      0,
+      225,
+      0,
+      "IMAGE"
+    ],
+    [
+      3315,
+      225,
+      0,
+      226,
+      0,
+      "INT"
+    ],
+    [
+      3337,
+      225,
+      1,
+      227,
+      0,
+      "INT"
+    ],
+    [
+      3339,
+      215,
+      0,
+      216,
+      0,
+      "STRING"
+    ],
+    [
+      3682,
+      224,
+      0,
+      231,
+      0,
+      "IMAGE"
+    ],
+    [
+      3683,
+      6,
+      0,
+      231,
+      1,
+      "IMAGE"
+    ],
+    [
+      3684,
+      231,
+      0,
+      232,
+      0,
+      "FLOAT"
+    ],
+    [
+      3685,
+      232,
+      0,
+      205,
+      0,
+      "STRING"
+    ],
+    [
+      3686,
+      233,
+      0,
+      234,
+      0,
+      "STRING"
+    ],
+    [
+      3687,
+      231,
+      1,
+      233,
+      0,
+      "FLOAT"
+    ],
+    [
+      3688,
+      234,
+      0,
+      235,
+      0,
+      "STRING"
+    ],
+    [
+      3689,
+      218,
+      0,
+      235,
+      1,
+      "STRING"
+    ],
+    [
+      3691,
+      231,
+      0,
+      236,
+      0,
+      "FLOAT"
+    ],
+    [
+      3692,
+      231,
+      1,
+      237,
+      0,
+      "FLOAT"
+    ],
+    [
+      3755,
+      240,
+      2,
+      241,
+      0,
+      "FLOAT"
+    ],
+    [
+      3756,
+      241,
+      0,
+      239,
+      0,
+      "STRING"
+    ],
+    [
+      3757,
+      235,
+      0,
+      242,
+      0,
+      "STRING"
+    ],
+    [
+      3758,
+      239,
+      0,
+      242,
+      1,
+      "STRING"
+    ],
+    [
+      3759,
+      242,
+      0,
+      215,
+      1,
+      "STRING"
+    ],
+    [
+      3760,
+      6,
+      0,
+      240,
+      1,
+      "IMAGE"
+    ],
+    [
+      3761,
+      224,
+      0,
+      240,
+      0,
+      "IMAGE"
+    ],
+    [
+      3762,
+      240,
+      2,
+      243,
+      0,
+      "FLOAT"
+    ],
+    [
+      3779,
+      164,
+      0,
+      244,
+      0,
+      "FLOAT"
+    ],
+    [
+      3780,
+      244,
+      0,
+      30,
+      5,
+      "FLOAT"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Semantic Abstraction (Prompt Generation)",
+      "bounding": [
+        -1404.3077203247615,
+        169.78189258766062,
+        672.1107147620994,
+        726.9698108067159
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Structural Abstraction (Edge Detection)",
+      "bounding": [
+        -1400.278190641163,
+        -328.04747840227145,
+        742.8758355097516,
+        468.7181004572345
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Latent Input",
+      "bounding": [
+        -66.84531537499181,
+        831.3454361630781,
+        1050,
+        360
+      ],
+      "color": "#b58b2a",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "ControlNet (Edge Conditioning)",
+      "bounding": [
+        -70.09487380275387,
+        -159.90673995493066,
+        1056.7229719063098,
+        318.11536745706144
+      ],
+      "color": "#b58b2a",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "Color Map (Image Downscaling)",
+      "bounding": [
+        -1398.31530751481,
+        930.5850213555328,
+        559.4153383236691,
+        421.6284746553124
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "Text-to-Image",
+      "bounding": [
+        -73.23319642223608,
+        273.48675801504373,
+        1230.8555151107378,
+        463.0224546138131
+      ],
+      "color": "#b58b2a",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 9,
+      "title": "Save Input / Output",
+      "bounding": [
+        -380.38982621567993,
+        -1802.607124638828,
+        731.2851779219186,
+        532.6429780117419
+      ],
+      "color": "#8A8",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 10,
+      "title": "Calculate Compression Rate",
+      "bounding": [
+        -1690.166854045614,
+        -2173.4116674202073,
+        1153.7055769411309,
+        906.1006366764519
+      ],
+      "color": "#a1309b",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 15,
+      "title": "Compression Settings",
+      "bounding": [
+        -2808.8702750092434,
+        -771.054107001317,
+        866.8797484220647,
+        973.3475562721055
+      ],
+      "color": "#A88",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 19,
+      "title": "Save Scores",
+      "bounding": [
+        -381.39135890415764,
+        -1203.0924300191857,
+        1105.7991311317737,
+        414.4009560757398
+      ],
+      "color": "#444",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 20,
+      "title": "Semantic Evaluation",
+      "bounding": [
+        -1306.9235793148346,
+        -1232.7165114583056,
+        772.8909799723806,
+        515.168450341491
+      ],
+      "color": "#b06634",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 23,
+      "title": "Source / Input",
+      "bounding": [
+        -2819.8363115756756,
+        244.12999627550965,
+        1062.4020352942675,
+        765.7134066432882
+      ],
+      "color": "#88A",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ue_links": [
+      {
+        "downstream": 93,
+        "downstream_slot": 0,
+        "upstream": "76",
+        "upstream_slot": 0,
+        "controller": 112,
+        "type": "IMAGE"
+      },
+      {
+        "downstream": 105,
+        "downstream_slot": 0,
+        "upstream": "224",
+        "upstream_slot": 0,
+        "controller": 51,
+        "type": "IMAGE"
+      },
+      {
+        "downstream": 92,
+        "downstream_slot": 0,
+        "upstream": "60",
+        "upstream_slot": 0,
+        "controller": 113,
+        "type": "IMAGE"
+      },
+      {
+        "downstream": 107,
+        "downstream_slot": 0,
+        "upstream": "6",
+        "upstream_slot": 0,
+        "controller": 114,
+        "type": "IMAGE"
+      },
+      {
+        "downstream": 129,
+        "downstream_slot": 0,
+        "upstream": "76",
+        "upstream_slot": 0,
+        "controller": 112,
+        "type": "IMAGE"
+      },
+      {
+        "downstream": 130,
+        "downstream_slot": 0,
+        "upstream": "60",
+        "upstream_slot": 0,
+        "controller": 113,
+        "type": "IMAGE"
+      },
+      {
+        "downstream": 111,
+        "downstream_slot": 0,
+        "upstream": "48",
+        "upstream_slot": 0,
+        "controller": 115,
+        "type": "STRING"
+      },
+      {
+        "downstream": 76,
+        "downstream_slot": 1,
+        "upstream": "165",
+        "upstream_slot": 0,
+        "controller": 168,
+        "type": "FLOAT"
+      },
+      {
+        "downstream": 73,
+        "downstream_slot": 0,
+        "upstream": "60",
+        "upstream_slot": 0,
+        "controller": 113,
+        "type": "IMAGE"
+      },
+      {
+        "downstream": 60,
+        "downstream_slot": 1,
+        "upstream": "166",
+        "upstream_slot": 0,
+        "controller": 169,
+        "type": "FLOAT"
+      },
+      {
+        "downstream": 43,
+        "downstream_slot": 0,
+        "upstream": "76",
+        "upstream_slot": 0,
+        "controller": 112,
+        "type": "IMAGE"
+      },
+      {
+        "downstream": 128,
+        "downstream_slot": 0,
+        "upstream": "224",
+        "upstream_slot": 0,
+        "controller": 51,
+        "type": "IMAGE"
+      },
+      {
+        "downstream": 101,
+        "downstream_slot": 0,
+        "upstream": "48",
+        "upstream_slot": 0,
+        "controller": 115,
+        "type": "STRING"
+      },
+      {
+        "downstream": 45,
+        "downstream_slot": 6,
+        "upstream": "167",
+        "upstream_slot": 1,
+        "controller": 170,
+        "type": "INT"
+      },
+      {
+        "downstream": 45,
+        "downstream_slot": 14,
+        "upstream": "167",
+        "upstream_slot": 1,
+        "controller": 170,
+        "type": "INT"
+      },
+      {
+        "downstream": 44,
+        "downstream_slot": 1,
+        "upstream": "224",
+        "upstream_slot": 0,
+        "controller": 51,
+        "type": "IMAGE"
+      }
+    ],
+    "ds": {
+      "scale": 0.7207638376925491,
+      "offset": [
+        3329.4203741177043,
+        -50.89373130478723
+      ]
+    },
+    "links_added_by_ue": [
+      10005,
+      10006,
+      10007,
+      10008,
+      10009,
+      10010,
+      10011,
+      10012,
+      10013,
+      10014,
+      10015,
+      10016,
+      10017,
+      10018,
+      10019,
+      10020
+    ],
+    "frontendVersion": "1.42.10",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true,
+    "linkExtensions": [
+      {
+        "id": 3683,
+        "parentId": 1
+      },
+      {
+        "id": 3760,
+        "parentId": 2
+      }
+    ],
+    "reroutes": [
+      {
+        "id": 1,
+        "pos": [
+          1270.5566227187646,
+          -228.23292318103302
+        ],
+        "linkIds": [
+          3683
+        ]
+      },
+      {
+        "id": 2,
+        "pos": [
+          1268.870339093592,
+          -230.93174987118707
+        ],
+        "linkIds": [
+          3760
+        ]
+      }
+    ]
+  },
+  "version": 0.4
+}
